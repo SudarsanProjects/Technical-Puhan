@@ -434,6 +434,18 @@ footer {
         padding-top: 180px; /* Adjust for taller header */
     }
 
+    /* Mobile: increase spacing between hero CTA buttons for touch */
+    .hero-buttons {
+        display: flex;
+        gap: 0.75rem; /* space between buttons */
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    .hero-buttons .cta-button {
+        min-width: 140px;
+    }
     #whatsapp-float {
         right: 20px;
         bottom: 95px;
