@@ -1,0 +1,445 @@
+/* --- Modern Redesign - CSS --- */
+
+/* --- Root Variables --- */
+:root {
+    --dark-bg: #10101E;
+    --primary-glass: rgba(26, 26, 46, 0.5); /* Semi-transparent for glass effect */
+    --accent-gradient: linear-gradient(135deg, #E040FB, #448AFF);
+    --accent-color-1: #E040FB; /* Magenta/Purple */
+    --accent-color-2: #448AFF; /* Bright Blue */
+    --text-color: #F5F5F5;
+    --header-font: 'Orbitron', sans-serif;
+    --body-font: 'Poppins', sans-serif;
+    --border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- General Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--header-font);
+    font-weight: 700;
+}
+
+h2 { font-size: 3.5rem; }
+h3 {
+    font-size: 2.5rem;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+}
+h4 { 
+    font-size: 1.1rem; /* Adjusted for card titles */
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    text-align: left;
+    font-family: var(--body-font);
+    font-weight: 600;
+}
+
+a {
+    color: var(--accent-color-2);
+    text-decoration: none;
+}
+
+p {
+    margin-bottom: 1rem;
+    max-width: 60ch; /* Improve readability */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Header --- */
+header {
+    background: var(--primary-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.3s ease;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    width: 45px;
+    height: 45px;
+    margin-right: 15px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color-2);
+    padding: 2px;
+}
+
+.logo h1 {
+    font-size: 1.75rem;
+    margin: 0;
+    color: var(--text-color);
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 2.5rem;
+}
+
+header nav a {
+    font-weight: 600;
+    color: var(--text-color);
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+header nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-gradient);
+    transition: width 0.3s ease;
+}
+
+header nav a:hover {
+    color: var(--accent-color-1);
+}
+
+header nav a:hover::after {
+    width: 100%;
+}
+
+/* --- Modern CTA Button --- */
+.cta-button {
+    background: var(--accent-gradient);
+    color: var(--text-color);
+    padding: 0.5rem 1rem; /* Adjusted for cards */
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: inline-block; /* Ensure it's not full width */
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(224, 64, 251, 0.4);
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1531297484001-80022131f5a1') no-repeat center center/cover;
+    position: relative;
+    padding-top: 80px; /* Header height */
+}
+
+/* Overlay for readability */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(16, 16, 30, 0.7);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h2 {
+    font-size: 4.5rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 15px rgba(224, 64, 251, 0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    color: rgba(245, 245, 245, 0.9);
+}
+
+.hero-buttons .cta-button {
+    margin: 0 0.75rem;
+    padding: 0.75rem 1.5rem; /* Larger buttons for hero */
+}
+
+/* --- Content Sections --- */
+.content-section {
+    padding: 6rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.content-section:nth-child(even) {
+    background-color: var(--dark-bg);
+}
+
+.content-section:nth-child(odd) {
+    background-color: #141424;
+}
+
+/* --- Video/Shorts Grid --- */
+.video-grid, .shorts-grid {
+    display: grid;
+    grid-gap: 2rem;
+}
+
+.video-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.video-card, .short-card {
+    background: var(--primary-glass);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 1rem; /* Unified padding */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    text-align: left;
+}
+
+.video-card:hover, .short-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: var(--accent-color-1);
+}
+
+/* --- NEW: Thumbnail and Play Button Styles --- */
+.video-thumbnail {
+    position: relative;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    overflow: hidden;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+}
+
+.play-button-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.video-card:hover .play-button-overlay,
+.short-card:hover .play-button-overlay {
+    opacity: 1;
+}
+
+.play-icon {
+    width: 60px;
+    height: 60px;
+    transition: transform 0.3s ease;
+}
+
+.video-thumbnail:hover .play-icon {
+    transform: scale(1.1);
+}
+
+/* When video is playing, adjust card */
+.video-card.video-playing, .short-card.video-playing {
+    padding: 0;
+}
+
+.video-card iframe, .short-card iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 15px; /* Match card radius */
+}
+
+/* --- Live Stream --- */
+.live-stream-container .video-card {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* The dynamically created iframe will be handled by the generic .video-card iframe styles */
+
+/* --- Shorts Grid --- */
+.shorts-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.short-card .video-thumbnail {
+    padding-bottom: 177.77%; /* 9:16 aspect ratio for shorts */
+}
+
+.short-card.video-playing iframe {
+    aspect-ratio: 9 / 16;
+}
+
+/* --- Collaboration Section --- */
+#collaborate .cta-button {
+    display: inline-block;
+    margin: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* --- Footer --- */
+footer {
+    background: var(--dark-bg);
+    text-align: center;
+    padding: 3rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.social-links a {
+    margin: 0 1rem;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--accent-color-1);
+}
+
+/* --- Floating Buttons --- */
+.floating-btn {
+    position: fixed;
+    bottom: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--accent-gradient);
+    color: var(--text-color);
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 100;
+    font-weight: bold;
+    font-size: 10px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(224, 64, 251, 0.5);
+}
+
+#youtube-float {
+    right: 25px;
+}
+
+#whatsapp-float {
+    right: 95px;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    h2 { font-size: 2.8rem; }
+    .hero h2 { font-size: 3.5rem; }
+
+    header {
+        backdrop-filter: blur(5px);
+    }
+    
+    header .container {
+        flex-direction: column;
+    }
+
+    /* Center header contents on mobile */
+    header .container {
+        align-items: center;
+        justify-content: center;
+    }
+
+    header nav {
+        margin-top: 1rem;
+    }
+
+    header nav ul {
+        padding: 0;
+        display: flex;
+        flex-direction: row; /* horizontal order */
+        flex-wrap: wrap; /* allow wrapping on very small screens */
+        align-items: center;
+        justify-content: center; /* center the links */
+        gap: 0.75rem; /* consistent spacing */
+        width: auto;
+    }
+
+    header nav ul li {
+        margin: 0; /* spacing handled by gap */
+    }
+    
+    .hero {
+        padding-top: 180px; /* Adjust for taller header */
+    }
+
+    #whatsapp-float {
+        right: 20px;
+        bottom: 95px;
+    }
+
+    #youtube-float {
+        right: 20px;
+    }
+}
